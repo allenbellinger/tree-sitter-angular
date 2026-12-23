@@ -1,0 +1,35 @@
+=============================
+Chained call in interpolation
+=============================
+
+{{ mySignalFn()() }}
+
+---
+
+(document
+  (interpolation
+    (expression
+      (call_expression
+        function: (call_expression
+          function: (identifier))))))
+
+================================
+Chained call in property binding
+================================
+
+<element [value]="mySignalFn()()"/>
+
+---
+
+(document
+  (element
+    (self_closing_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              function: (call_expression
+                function: (identifier)))))))))

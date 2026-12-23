@@ -669,7 +669,7 @@ module.exports = grammar(HTML, {
       prec.left(
         PREC.CALL,
         seq(
-          field('function', $.identifier),
+          field('function', choice($.identifier, $.call_expression)),
           '(',
           optional(field('arguments', $.arguments)),
           ')',
